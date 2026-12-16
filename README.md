@@ -4,6 +4,8 @@
 
 **[English manuscript (PDF)](paper-en.pdf)** · [中文 PDF](paper-zh.pdf) · [Conversation](ORIGIN.md)
 
+> Turn off automatic translation in your browser to keep the original wording and mathematical notation intact.
+
 Newman showed that for any nontrivial finite abelian group $G$, one can construct a rationally acyclic simplicial complex whose homology group $H_{d-1}$ contains a subgroup isomorphic to $G$.
 
 He asked a further question in his 2017 preprint ([Question 2, page 22](https://arxiv.org/pdf/1707.09271v2#page=22)).
@@ -36,7 +38,7 @@ The manuscript has not undergone peer review, and priority has not been establis
 
 > Curiosity alone can be a sufficient reason to explore.
 >
-> — [Why I Choose Not to Sign My Name](WHY-UNSIGNED.md#english)
+> — [Why I Choose Not to Sign My Name](WHY-UNSIGNED.md)
 
 ## How two triangles copy a value
 
