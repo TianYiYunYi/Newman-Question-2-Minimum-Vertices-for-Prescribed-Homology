@@ -1,0 +1,250 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX to resolve references and bookmarks.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=chinese]{ctexart}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,fontspec,tikz,fancyhdr}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf, ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\definecolor{ink}{HTML}{183650}
+\definecolor{accent}{HTML}{086A70}
+\definecolor{muted}{HTML}{506479}
+\newcommand{\papertitle}{有限阿贝尔群在有理无环复形中的精确实现}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={\papertitle},pdfsubject={关于 Newman 的问题 2},
+  pdfkeywords={单纯复形, 整数同调, 有限阿贝尔群, 高维生成树},
+  bookmarksnumbered=true,bookmarksopen=true,pdfdisplaydoctitle=true}
+\ctexset{
+  section={format=\large\bfseries\raggedright\color{ink},name={,},
+    number=\arabic{section},aftername=\quad,beforeskip=14pt,afterskip=8pt},
+  subsection={format=\normalsize\bfseries\raggedright\color{ink},
+    aftername=\quad,beforeskip=10pt,afterskip=6pt}}
+\newtheoremstyle{mythm}{8pt}{8pt}{\normalfont}{}{\bfseries\color{ink}}{}{.65em}{}
+\theoremstyle{mythm}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Sc}{\mathcal S}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\parhead}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1}\quad}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\papertitle}
+\fancyhead[R]{\small\color{muted}第\,\thesection\,节}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrule}{\color{muted!50}\hrule width\headwidth height .35pt}
+\linespread{1.19}
+\usetikzlibrary{decorations.markings,arrows.meta}
+\tikzset{oriented/.style={draw=accent,line width=1.15pt,postaction={decorate},
+  decoration={markings,mark=at position .55 with {\arrow{Stealth[length=6pt,width=5pt]}}}}}
+\setlength{\parskip}{2.4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\fontsize{20pt}{28pt}\selectfont\bfseries\papertitle\par}
+\vspace{5pt}
+{\large\color{muted} 关于 Newman 的问题 2\par}
+\vspace{5pt}
+{\color{muted}\itshape Exact Realization of Finite Abelian Groups in Rationally Acyclic Complexes\par}
+\end{center}
+\vspace{3pt}
+\begin{quotation}\small
+\noindent\textcolor{accent}{\textbf{摘要}}\quad
+给定 $d\ge2$ 和非平凡有限阿贝尔群 $G$，我们构造一个具有完整 $(d-1)$ 维骨架的 $d$ 维单纯复形 $X$，使 $H_d(X;\Z)=0$，$H_{d-1}(X;\Z)\cong G$，且顶点数为 $O_d((\log |G|)^{1/d})$。构造的要点是选取以一个顶点为根的整数循环基。在这组基下，每个含根的顶维单形恰好消去一个指定坐标。借此可将一个稀疏的阿贝尔群呈示实现为边界矩阵，并在补全骨架时保持整个同调群。行列式估计表明，所得顶点数量级最优。
+
+\noindent\textcolor{accent}{\textbf{关键词}}\quad 单纯复形\quad 整数同调\quad 有限阿贝尔群\quad 高维生成树
+\end{quotation}
+\section{问题的由来}
+一个有 $n$ 个顶点的二维单纯复形，第一同调群能有多复杂？以 $\Z/m\Z$ 为例，用反复倍增的办法可以把 $mx=0$ 写成约 $\log_2 m$ 条短关系。倘若每条关系都要用到新的顶点，顶点数便随 $\log m$ 线性增长。另一方面，$n$ 个顶点之间有 $\binom n2$ 条可能的边。能否利用这些边，把顶点数降到 $\sqrt{\log m}$ 的量级？
+
+Newman \cite{Newman} 证明了相应的高维结论。若只要求 $H_{d-1}$ 的扭子群同构于 $G$，则所需顶点数的最优量级为 $(\log|G|)^{1/d}$。他还证明，在有理无环的条件下，同一量级的顶点足以让 $G$ 作为 $H_{d-1}$ 的子群出现。能否让这个子群恰好占满整个 $H_{d-1}$？这就是文献 \cite{Newman} 预印本第 22 页的问题 2，亦见 \cite[猜想 4.17]{Thesis}。
+
+下文同调均取整数系数。沿用 \cite{Newman} 的约定，称一个具有完整 $(d-1)$ 维骨架的 $d$ 维单纯复形为\emph{有理无环复形}，若 $H_d=0$ 且 $H_{d-1}$ 有限。更低维的约化同调自动为零，因为相应的边界映射与满单形的一致。记 $v_d(G)$ 为满足 $H_{d-1}\cong G$ 的此类复形的最小顶点数，并在无此复形时取 $+\infty$。
+
+\begin{thm}\label{main}
+对每个 $d\ge2$，存在正数 $c_d,C_d$，使每个非平凡有限阿贝尔群 $G$ 均满足
+\[
+ c_d(\log_2|G|)^{1/d}\le v_d(G)\le C_d(\log_2|G|)^{1/d}.
+\]
+给定 $G$ 的循环直和分解，上界可由确定性构造达到。
+\end{thm}
+
+这里按原问题的上下文将 $G$ 理解为有限阿贝尔群。平凡群由一个 $d$ 维单形实现。若要把它也列入上界，可将 $\log_2|G|$ 换成 $1+\log_2|G|$。
+
+\newpage
+\section{一个可以逐项消元的循环基}
+困难出现在补全骨架以后。新添的面可能产生自由循环，随意添入顶维单形来消去它们，又可能改变扭子群。例如给 $\Z\oplus\Z/m\Z$ 的自由生成元加上二倍为零的关系，秩确实降为零，却多出了一个 $\Z/2\Z$。我们选取一组基，使每个多余的坐标都能单独以系数 $1$ 消去。
+
+在顶点集 $\{0\}\sqcup V$ 上取完整的 $(d-1)$ 维骨架 $K$。称 $0$ 为根。为 $V$ 中每个 $d$ 元子集 $\sigma$ 选取定向，记
+\[
+                 z_\sigma=\partial[0,\sigma]\in Z_{d-1}(K).
+\]
+边界在满单形里计算，因而定义 $z_\sigma$ 时不要求 $[0,\sigma]$ 已经加入复形。
+
+\begin{lem}\label{root}
+所有 $z_\sigma$ 构成 $Z_{d-1}(K)$ 的一组整数基。在这组基下，顶维单形 $[0,\sigma]$ 的边界就是第 $\sigma$ 个单位向量。
+\end{lem}
+\begin{proof}
+将链投影到不含根的面所张成的自由阿贝尔群，$z_\sigma$ 的像恰为 $\sigma$。这既给出线性无关性，又说明投影限制在循环群上是满射。其核中的循环只能由含根的面组成。从每个这样的面中去掉 $0$，得到一个不含根的 $(d-2)$ 维面。这些面两两不同，在循环的边界展开式中各出现一次，故边界为零迫使各系数全为零。
+\end{proof}
+
+用 $x_\sigma$ 表示基元 $z_\sigma$ 所对应的生成元，反向定向时约定 $x_{-\sigma}=-x_\sigma$。由投影公式，加入一个不含根的 $d$ 维单形 $R=[a_0,\ldots,a_d]$ 给出关系
+\begin{equation}\label{eq:face}
+                  \sum_{j=0}^{d}(-1)^j x_{[a_0,\ldots,\widehat a_j,\ldots,a_d]}=0.
+\end{equation}
+加入 $[0,\sigma]$ 则给出 $x_\sigma=0$。若把所有入选的顶维单形的边界写成矩阵 $B$ 的列，就有
+\begin{equation}\label{eq:matrix}
+                 H_d(X)=\ker B,\qquad H_{d-1}(X)=\coker B .
+\end{equation}
+
+\parhead{下界的证明}
+对任意有理无环的 $X$，式 \eqref{eq:matrix} 说明 $B$ 是满秩方阵，阶数为 $\binom{n-1}{d}$，其中 $n=|V(X)|$。每列至多有 $d+1$ 个非零项，各为 $\pm1$。由 Hadamard 不等式，
+\[
+        |G|=|\det B|\le (d+1)^{\frac12\binom{n-1}{d}} .
+\]
+取对数即得定理 \ref{main} 的下界。\hfill\qedsymbol
+
+\parhead{上界的思路}
+先在不含根的顶维单形中安排好群的呈示，并标出要保留的那些 $(d-1)$ 维面。压缩顶点后，再对其余每个不含根的面加一个含根的单形。引理 \ref{root} 保证，最后这一步等价于在整数矩阵中删去单位列及其所在的行。
+
+\newpage
+\section{把群的呈示写成单形的边界}
+\subsection{每条关系至多含三项}\label{sec:terms}
+先考虑一个循环因子 $\Z/m\Z$，写 $m=(1b_1\ldots b_\ell)_2$。从生成元 $u_0$ 出发，约定 $v_0$ 为同一生成元的另一个名字。在第 $i$ 步引进 $u_i,w_i,v_i$ 和三条关系
+\begin{equation}\label{eq:terms}
+ u_i-u_{i-1}=0,\qquad w_i-v_{i-1}-v_{i-1}=0,\qquad v_i-w_i-b_i u_i=0 .
+\end{equation}
+最后加上 $v_\ell=0$。逐次代入可得
+\[
+            u_i=u_0,\qquad v_i=(1b_1\ldots b_i)_2\,u_0 .
+\]
+每次消元时新变量的系数都是 $1$，故整个呈示等价于 $m u_0=0$。按二进制逐步倍增的办法也见 Speyer \cite{Speyer} 和 Newman \cite{Newman}。我们保留 $u_i$ 的各个副本，以便让关系只用到相邻两步的变量。
+
+设 $G=\bigoplus_\nu\Z/m_\nu\Z$，其中 $m_\nu\ge2$。将各因子的呈示并列，生成元数和关系数相等，均为
+\[
+                 s=\sum_\nu(1+3\lfloor\log_2m_\nu\rfloor)\le4\log_2|G|.
+\]
+把每条关系中重复出现的变量分开计数，系数为零的项略去。记出现的总次数为 $k$，则 $k\le3s$。
+
+\subsection{从三角形看一般构造}
+以 $d=2$ 为例，三角形 $[a,b,c]$ 的边界给出 $x_{bc}-x_{ac}+x_{ab}=0$。若令 $x_{ab}=0$，就得到 $x_{bc}=x_{ac}$。于是三角形既能表示一条三项关系，也能把一条边上的值传给另一条边。图 \ref{fig:copy} 展示如何在两条不相交的边之间传递这个值。
+
+\begin{figure}[ht!]\centering
+\begin{tikzpicture}[x=1.67cm,y=1.15cm,thick,color=ink]
+\coordinate (p) at (0,1.5);\coordinate (r) at (1,0);
+\coordinate (s) at (2,1.5);\coordinate (t) at (3,0);
+\fill[accent!8] (p)--(r)--(s)--cycle;
+\fill[ink!6] (s)--(r)--(t)--cycle;
+\draw[dashed,muted] (p)--node[above] {$0$}(s) (r)--node[below] {$0$}(t);
+\draw[oriented] (p)--(r);\draw[oriented] (s)--(r);\draw[oriented] (s)--(t);
+\foreach \x/\lab/\pos in {p/p_1/left,r/p_2/below left,s/q_1/above right,t/q_2/right}
+\fill (\x) circle (1.9pt) node[\pos] {$\lab$};
+\node[anchor=west,align=left] at (3.65,.78) {$x_{p_1p_2}=x_{q_1p_2}$\\[6pt]$x_{q_1p_2}=x_{q_1q_2}$};
+\end{tikzpicture}
+\caption{两步替换一条有向边的端点。虚线边的坐标由含根三角形消去。}\label{fig:copy}
+\end{figure}
+例如 $w_i-v_{i-1}-v_{i-1}=0$ 中的两个 $v_{i-1}$ 必须占用两条不同的边。若直接把它们粘在一起，三角形可能退化。为此我们给每一次出现各留一条边，再用图中的构造将两条边分别接回代表 $v_{i-1}$ 的那条边。以下将这个做法推广到任意维数。
+
+\newpage
+\subsection{传递一个有向面的坐标}
+暂时只使用形式顶点，把 $d$ 维单形的 $(d-1)$ 维面简称为\emph{侧面}。记 $\Sc$ 为选入的不含根的 $d$ 维单形集合，$\Ac$ 为保留坐标的侧面集合。其余侧面的坐标最终都置零。
+
+每个生成元配一个有序 $d$ 元组 $A$，将 $A$ 所表示的 $(d-1)$ 维面放入 $\Ac$。每条关系配一个有序 $(d+1)$ 元组 $R$，将单形 $R$ 放入 $\Sc$。以上各元组的顶点互不相交。给关系中的每一项分配 $R$ 的一个不同侧面 $B$，并放入 $\Ac$。由于 $d+1\ge3$，总有足够的侧面。若该项的符号是 $\varepsilon$，选择 $B$ 的次序，使它在式 \eqref{eq:face} 中的贡献为 $\varepsilon x_B$。因 $d\ge2$，交换两个顶点便可反转定向。
+
+接下来要令 $x_B=x_A$。对本次出现单独取一个由新顶点组成的有序 $d$ 元组 $W$，分两段从 $A$ 传到 $W$，再从 $W$ 传到 $B$。任一段的起点和终点记为 $P=(p_1,\ldots,p_d)$ 和 $Q=(q_1,\ldots,q_d)$。依次替换第 $1$ 至第 $d$ 个顶点，沿途保留侧面
+\[
+              E_i=(q_1,\ldots,q_i,p_{i+1},\ldots,p_d),\qquad 0\le i\le d .
+\]
+向 $\Sc$ 加入下列 $d$ 个单形
+\[
+            S_i=[q_1,\ldots,q_{i-1},p_i,q_i,p_{i+1},\ldots,p_d],
+               \qquad 1\le i\le d.
+\]
+删去 $p_i$ 或 $q_i$ 后分别得到 $E_i$ 或 $E_{i-1}$，次序恰如上式。若其余侧面都可置零，边界关系便化为
+\begin{equation}\label{eq:copy}
+               (-1)^{i-1}x_{E_i}+(-1)^i x_{E_{i-1}}=0 .
+\end{equation}
+
+\parhead{交叠的检查}
+同一段中，若 $i<j$，则 $|S_i\cap S_j|=d+1-(j-i)$，故只有相邻单形共用一个侧面。两段之间，写 $W=(\omega_1,\ldots,\omega_d)$，第一段的 $S_i$ 与第二段的 $S_j$ 的交集为 $\{\omega_j,\ldots,\omega_i\}$，其中 $j>i$ 时按空集理解。因此，两段只共用侧面 $W$。
+
+再比较不同次出现。第一段的每个侧面除 $A$ 外都含有 $W$ 中的顶点，第二段除 $B$ 外也一样。由于 $W$ 仅供这一次使用，能和外部共用的侧面只有指定的端点。这也说明所有顶维单形互异，式 \eqref{eq:copy} 中省略的坐标确实都可以置零。
+
+每次出现引入 $2d$ 个顶维单形和 $2d$ 个新保留的侧面，后者包含终点 $B$ 而不含起点 $A$。故
+\begin{equation}\label{eq:square}
+                         |\Sc|=s+2dk=|\Ac|.
+\end{equation}
+按传递的顺序以式 \eqref{eq:copy} 逐一消去新变量，剩下的正是第 \ref{sec:terms} 节的呈示。
+
+\newpage
+\section{压缩顶点并补全骨架}
+到此为止，我们使用了 $O_d(\log |G|)$ 个形式顶点。允许相距较远的顶点共用一个名字，便可将顶点数降到所需的量级。为使式 \eqref{eq:square} 中的呈示保持不变，只需保证出现过的侧面仍互不相同。
+
+将每个循环因子的构造分为第 $0,\ldots,\ell$ 层，各因子的层依次排成一列。总层数为
+\[
+ M=\sum_\nu (1+\lfloor\log_2m_\nu\rfloor)\le2\log_2|G|.
+\]
+变量按下标放入相应层，式 \eqref{eq:terms} 中的关系放入第 $i$ 层，末项关系放入末层。元组 $W$ 放在相应关系所在的层。每层至多含有三个生成元、四条关系和九次出现，故每层的顶点数至多为
+\[
+                D=3d+4(d+1)+9d=16d+4 .
+\]
+每个选定单形的顶点都在同一层或相邻两层中。
+
+\begin{lem}\label{color}
+设有 $M$ 层顶点，每层至多 $D$ 个。可以用 $O_{d,D}(M^{1/d})$ 种颜色给顶点着色，使位于同一层或相邻两层内的每个 $d$ 元集都含 $d$ 种颜色，且不同的这类集合有不同的颜色集合。
+\end{lem}
+\begin{proof}
+层号从 $0$ 到 $M-1$。给同一层的顶点编上互异的局部号码 $a\in\{1,\ldots,D\}$。第 $i$ 层该顶点的类型为 $(i\bmod 3,a)$，将 $3D$ 种类型编号为 $1,\ldots,K$，其中 $K=3D$。令 $h=\lceil M^{1/d}\rceil$。对类型 $t$ 取模数
+\[
+             p_t=1+K!(h+t),\qquad 1\le t\le K.
+\]
+这些数两两互素。设 $t\ne t'$，若某素数同时整除 $p_t$ 和 $p_{t'}$，则它也整除两者之差 $K!(t-t')$。由于 $0<|t-t'|<K$，该素数必整除 $K!$，这与 $p_t\equiv1\pmod{K!}$ 矛盾。每个模数均不小于 $h$，且为 $O_D(h)$。
+
+给顶点颜色 $(t,i\bmod p_t)$。任意相邻两层内的顶点类型互异。若两个满足条件的 $d$ 元集颜色集合相同，按类型配对，记对应层号为 $i_j,i'_j$。对每个 $j$，差 $i_j-i_1$ 和 $i'_j-i'_1$ 都在 $\{-1,0,1\}$ 中，又模 $3$ 同余，故两者相等。因此
+\[
+              i'_1-i_1=\cdots=i'_d-i_d=\delta .
+\]
+由颜色相等，$d$ 个不同类型的模数都整除 $\delta$。它们的乘积至少为 $h^d\ge M$，而 $|\delta|<M$，只能有 $\delta=0$。再由局部号码相同得到逐点相同。所用颜色数至多为 $\sum_t p_t=O_D(h)$。
+\end{proof}
+
+这里只保留实际出现的颜色作为新顶点。引理中的模数用于证明数量级，计算时可以换成任意 $K$ 个两两互素且不小于 $h$ 的数，只要它们的和仍为 $O_D(h)$。
+
+\newpage
+\pdfbookmark[2]{定理 1 上界的证明}{proof-upper}
+\parhead{定理 \ref{main} 上界的证明}
+用引理 \ref{color} 的颜色替换全部形式顶点。每个选定的 $d$ 维单形仍有 $d+1$ 个不同的顶点，因为其中任意两个顶点都同属它的某个侧面。两个不同的顶维单形也不会合并：若它们有相同的像，则其全部侧面的像组成相同的集合。由引理 \ref{color}，原来的侧面集合相同，从而两个单形原本就相同。
+
+按原来的顶点次序传递各个面上的定向，仍以 $\Sc,\Ac$ 记它们的像。着色可能改变更低维面的相交方式。此处只用到了顶维单形与侧面之间的带符号关联保持不变。
+
+在所有颜色顶点之外另取一个根 $0$，在新顶点集上补全 $(d-1)$ 维骨架。取 $\Sc$ 中的所有顶维单形，再对每个不含根且不在 $\Ac$ 中的侧面 $\sigma$ 加入 $[0,\sigma]$。这里也包括补全骨架时第一次出现的侧面。设 $N$ 为全部不含根的侧面数，先排列 $\Ac$ 中的坐标，再排列其余坐标。由引理 \ref{root}，边界矩阵具有分块形式
+\[
+          B=\begin{pmatrix} B_{\Ac} & 0\\ * & I_{N-|\Ac|}\end{pmatrix}.
+\]
+式 \eqref{eq:square} 保证 $B_{\Ac}$ 是方阵。用右下角的单位列消去左下角各项，可知 $\coker B\cong\coker B_{\Ac}$。第 3 节中的整数消元给出 $\coker B_{\Ac}\cong G$。由于 $G$ 有限，方阵 $B$ 在有理数域上满秩，整数核也为零。式 \eqref{eq:matrix} 遂给出所求的两个同调群。
+
+最后，$D$ 只依赖 $d$，连同根在内的顶点数为 $1+O_d(M^{1/d})=O_d((\log|G|)^{1/d})$。对固定的 $d$，即使逐一列出补全所需的全部顶维单形，也只需 $O_d(\log|G|)$ 项。整个构造关于输入的二进制长度是多项式时间的。\hfill\qedsymbol
+
+\pdfbookmark[2]{算例：五阶循环群}{example}
+\parhead{算例}
+取 $d=2$，$G=\Z/5\Z$。因为 $5=(101)_2$，第一次倍增给出 $v_1=2u_0$，第二次给出 $v_2=2v_1+u_0=5u_0$。末项 $v_2=0$ 留下唯一关系 $5u_0=0$。此时 $s=7$，$k=16$，故 $B_{\Ac}$ 为 $71$ 阶方阵。三层的类型互异，共有 $7\cdot2+7\cdot3+16\cdot2=67$ 个非根顶点，连同根共 $68$ 个顶点。
+
+补入 $\binom{67}{2}-71=2140$ 个含根三角形后，共有 $2211$ 个三角形。消去含根三角形对应的单位列及其所在的行，剩下的矩阵满足 $|\det B_{\Ac}|=5$。因此 $H_2(X)=0$，而 $H_1(X)$ 的阶为素数 $5$，故 $H_1(X)\cong\Z/5\Z$。这里的 $68$ 是本构造使用的顶点数。定理 \ref{main} 确定的是最少顶点数的渐近阶。
+
+\pdfbookmark[1]{参考文献}{references}
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{Newman} A. Newman. Small simplicial complexes with prescribed torsion in homology. \emph{Discrete Comput. Geom.} \textbf{62} (2019), 433--460. \href{https://doi.org/10.1007/s00454-018-9987-y}{doi:10.1007/s00454-018-9987-y}. 问题编号据 \href{https://arxiv.org/pdf/1707.09271v2\#page=22}{arXiv:1707.09271v2}，第 21--22 页。
+\bibitem{Thesis} J. A. Newman. \emph{Torsion in Homology of Random Simplicial Complexes}. Ph.D. thesis, The Ohio State University, 2018, \href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/0/49365/files/2017/07/NewmanDissertation-20n8hyz.pdf\#page=105}{p.~93}.
+\bibitem{Speyer} D. E. Speyer. Answer to \emph{Small simplicial complexes with torsion in their homology?} \href{https://mathoverflow.net/a/17852}{\mbox{MathOverflow}, no.~17852} (2010).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,252 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX to resolve references and bookmarks.
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,
+  headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,fontspec,tikz,fancyhdr,titlesec}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf, ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\definecolor{ink}{HTML}{183650}
+\definecolor{accent}{HTML}{086A70}
+\definecolor{muted}{HTML}{506479}
+\newcommand{\papertitle}{Exact Realization of Finite Abelian Groups in Rationally Acyclic Complexes}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={\papertitle},pdfsubject={On Newman's Question 2},
+  pdfkeywords={simplicial complexes, integral homology, finite abelian groups, higher-dimensional spanning trees},
+  bookmarksnumbered=true,bookmarksopen=true,pdfdisplaydoctitle=true}
+\titleformat{\section}{\large\bfseries\raggedright\color{ink}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\raggedright\color{ink}}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{6pt}
+\newtheoremstyle{mythm}{8pt}{8pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.65em}{}
+\theoremstyle{mythm}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Sc}{\mathcal S}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\parhead}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1.}\quad}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\papertitle}
+\fancyhead[R]{\small\color{muted}Section~\thesection}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrule}{\color{muted!50}\hrule width\headwidth height .35pt}
+\linespread{1.10}
+\usetikzlibrary{decorations.markings,arrows.meta}
+\tikzset{oriented/.style={draw=accent,line width=1.15pt,postaction={decorate},
+  decoration={markings,mark=at position .55 with {\arrow{Stealth[length=6pt,width=5pt]}}}}}
+\setlength{\parskip}{2.4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\fontsize{20pt}{24pt}\selectfont\bfseries
+  Exact Realization of Finite Abelian Groups\\
+  in Rationally Acyclic Complexes\par}
+\vspace{5pt}
+{\large\color{muted} On Newman's Question 2\par}
+\end{center}
+\vspace{3pt}
+\begin{quotation}\small
+\noindent\textcolor{accent}{\textbf{Abstract.}}\enspace
+Given $d\ge2$ and a nontrivial finite abelian group $G$, we construct a $d$-dimensional simplicial complex $X$ with complete $(d-1)$-skeleton and $O_d((\log |G|)^{1/d})$ vertices such that $H_d(X;\Z)=0$ and $H_{d-1}(X;\Z)\cong G$. We choose a root vertex and an integral basis of cycles in which each $d$-simplex containing the root eliminates a single prescribed coordinate. This lets us realize a sparse abelian group presentation as a boundary matrix and preserve the entire homology group when we complete the skeleton. A determinant bound shows that the vertex count has optimal order of growth.
+
+\noindent\textcolor{accent}{\textbf{Keywords.}}\enspace
+Simplicial complexes, integral homology, finite abelian groups, higher-dimensional spanning trees.
+\end{quotation}
+
+\section{The question}
+How complicated can the first homology group of a two-dimensional simplicial complex on $n$ vertices be? Consider $\Z/m\Z$. By repeated doubling we can express $mx=0$ using on the order of $\log_2 m$ short relations. If each relation needs fresh vertices, the vertex count grows linearly with $\log m$. Yet $n$ vertices support $\binom n2$ possible edges. Can we use these edges to bring the vertex count down to the order of $\sqrt{\log m}$?
+
+Newman~\cite{Newman} proved a higher-dimensional result. If we require only that the torsion subgroup of $H_{d-1}$ be isomorphic to $G$, the optimal vertex count has order $(\log |G|)^{1/d}$. For rationally acyclic complexes he showed that the same order suffices to realize $G$ as a subgroup of $H_{d-1}$. Can we make this subgroup all of $H_{d-1}$? This is Question~2 on page~22 of Newman's preprint~\cite{Newman}. See also \cite[Conjecture~4.17]{Thesis}.
+
+We use integral homology throughout. Following~\cite{Newman}, we call a $d$-dimensional simplicial complex with complete $(d-1)$-skeleton \emph{rationally acyclic} if $H_d=0$ and $H_{d-1}$ is finite. All lower reduced homology groups vanish since the relevant boundary maps agree with those of the full simplex. Let $v_d(G)$ be the minimum number of vertices of such a complex with $H_{d-1}\cong G$, taking $v_d(G)=+\infty$ if no such complex exists.
+
+\begin{thm}\label{main}
+For each $d\ge2$ there are positive constants $c_d,C_d$ such that every nontrivial finite abelian group $G$ satisfies
+\[
+ c_d(\log_2|G|)^{1/d}\le v_d(G)\le C_d(\log_2|G|)^{1/d}.
+\]
+Given a decomposition of $G$ as a direct sum of cyclic groups, a deterministic construction achieves the upper bound.
+\end{thm}
+
+As the context suggests, we take $G$ in the original question to be finite and abelian. A single $d$-simplex realizes the trivial group. Replacing $\log_2|G|$ by $1+\log_2|G|$ in the upper bound includes this case.
+
+\newpage
+\section{A cycle basis for eliminating one coordinate at a time}
+Completing the skeleton can create classes of infinite order. Killing them with $d$-simplices can change the torsion subgroup. For instance, imposing $2x=0$ on the free generator of $\Z\oplus\Z/m\Z$ reduces the rank to zero but adds a summand $\Z/2\Z$. We choose a basis that lets us eliminate each unwanted coordinate separately with coefficient~$1$.
+
+Let $K$ be the complete $(d-1)$-skeleton on the vertex set $\{0\}\sqcup V$. We call $0$ the \emph{root}. For each $d$-element subset $\sigma$ of $V$, choose an orientation and put
+\[
+                 z_\sigma=\partial[0,\sigma]\in Z_{d-1}(K).
+\]
+We take the boundary in the full simplex, whether or not $[0,\sigma]$ has already been added.
+
+\begin{lem}\label{root}
+The cycles $z_\sigma$ form an integral basis of $Z_{d-1}(K)$. In this basis the boundary of the $d$-simplex $[0,\sigma]$ is the unit vector in coordinate $\sigma$.
+\end{lem}
+\begin{proof}
+Project chains onto the free abelian group spanned by faces avoiding the root. As $z_\sigma$ maps to $\sigma$, the cycles are independent and the projection is surjective on cycles. A cycle in the kernel is supported on faces containing the root. Deleting $0$ from these faces gives distinct faces avoiding the root. Each occurs just once in the boundary, so the cycle condition forces all coefficients to vanish.
+\end{proof}
+
+Let $x_\sigma$ denote the generator corresponding to $z_\sigma$, with $x_{-\sigma}=-x_\sigma$ for the opposite orientation. By projection, a $d$-simplex $R=[a_0,\ldots,a_d]$ avoiding the root gives the relation
+\begin{equation}\label{eq:face}
+                  \sum_{j=0}^{d}(-1)^j x_{[a_0,\ldots,\widehat a_j,\ldots,a_d]}=0.
+\end{equation}
+Adding $[0,\sigma]$ gives $x_\sigma=0$. Let $B$ be the matrix whose columns are the boundaries of all the chosen $d$-simplices in this basis. The resulting complex $X$ satisfies
+\begin{equation}\label{eq:matrix}
+                 H_d(X)=\ker B,\qquad H_{d-1}(X)=\coker B .
+\end{equation}
+
+\parhead{Proof of the lower bound}
+Let $X$ be rationally acyclic with $n$ vertices and $H_{d-1}(X)\cong G$. By \eqref{eq:matrix}, $B$ is a square matrix of full rank and order $\binom{n-1}{d}$. Each column has at most $d+1$ nonzero entries, all equal to $\pm1$. By Hadamard's inequality,
+\[
+        |G|=|\det B|\le (d+1)^{\frac12\binom{n-1}{d}} .
+\]
+Taking logarithms gives the lower bound in Theorem~\ref{main}.\hfill\qedsymbol
+
+\parhead{Strategy for the upper bound}
+We encode a presentation of $G$ using $d$-simplices that avoid the root and mark the $(d-1)$-faces whose coordinates we retain. After compressing the vertex set, we join each unmarked $(d-1)$-face on it to the root. By Lemma~\ref{root}, we may then remove the resulting unit columns and corresponding rows by integral elimination.
+
+\newpage
+\section{Encoding a group presentation by simplex boundaries}\label{sec:presentation}
+\subsection{Relations with at most three terms}\label{sec:terms}
+First consider a cyclic factor $\Z/m\Z$ and write $m=(1b_1\ldots b_\ell)_2$. Start with a generator $u_0$ and let $v_0$ be another name for it. At step $i$ introduce $u_i,w_i,v_i$ and the three relations
+\begin{equation}\label{eq:terms}
+ u_i-u_{i-1}=0,\qquad w_i-v_{i-1}-v_{i-1}=0,\qquad v_i-w_i-b_i u_i=0 .
+\end{equation}
+Finally impose $v_\ell=0$. Successive substitution gives
+\[
+            u_i=u_0,\qquad v_i=(1b_1\ldots b_i)_2\,u_0 .
+\]
+The variable we eliminate at each step has coefficient $1$, so the presentation reduces to the single relation $m u_0=0$. The binary doubling method also appears in Speyer~\cite{Speyer} and Newman~\cite{Newman}. We keep separate copies $u_i$ of $u_0$ so that each relation uses variables from at most two consecutive steps.
+
+Now let $G=\bigoplus_\nu\Z/m_\nu\Z$, with $m_\nu\ge2$. Combining the presentations of the factors, we obtain equal numbers of generators and relations, namely
+\[
+                 s=\sum_\nu(1+3\lfloor\log_2m_\nu\rfloor)\le4\log_2|G|.
+\]
+Count repeated occurrences of a variable in the same relation separately and omit terms with coefficient zero. The total number $k$ of occurrences satisfies $k\le3s$.
+
+\subsection{How triangles encode relations}
+For $d=2$ the boundary of a triangle $[a,b,c]$ gives $x_{bc}-x_{ac}+x_{ab}=0$. Setting $x_{ab}=0$ gives $x_{bc}=x_{ac}$. Thus a triangle can encode a three-term relation or transfer a value from one edge to another. Figure~\ref{fig:copy} shows how to transfer a value between disjoint edges.
+
+\begin{figure}[ht!]\centering
+\begin{tikzpicture}[x=1.67cm,y=1.15cm,thick,color=ink]
+\coordinate (p) at (0,1.5);\coordinate (r) at (1,0);
+\coordinate (s) at (2,1.5);\coordinate (t) at (3,0);
+\fill[accent!8] (p)--(r)--(s)--cycle;
+\fill[ink!6] (s)--(r)--(t)--cycle;
+\draw[dashed,muted] (p)--node[above] {$0$}(s) (r)--node[below] {$0$}(t);
+\draw[oriented] (p)--(r);\draw[oriented] (s)--(r);\draw[oriented] (s)--(t);
+\foreach \x/\lab/\pos in {p/p_1/left,r/p_2/below left,s/q_1/above right,t/q_2/right}
+\fill (\x) circle (1.9pt) node[\pos] {$\lab$};
+\node[anchor=west,align=left] at (3.65,.78) {$x_{p_1p_2}=x_{q_1p_2}$\\[6pt]$x_{q_1p_2}=x_{q_1q_2}$};
+\end{tikzpicture}
+\caption{Replacing the endpoints of an oriented edge in two steps. Triangles containing the root eliminate the coordinates of the dashed edges.}\label{fig:copy}
+\end{figure}
+
+For example, the two occurrences of $v_{i-1}$ in $w_i-v_{i-1}-v_{i-1}=0$ must occupy distinct edges. Identifying these edges directly could collapse the triangle. We therefore give each occurrence its own edge and use the construction in the figure to connect each of them to the edge representing $v_{i-1}$. We now extend this procedure to arbitrary dimension.
+
+\newpage
+\subsection{Transferring the coordinate of an oriented face}
+For now we work with formal vertices. We call the $(d-1)$-faces of a $d$-simplex its \emph{facets}. Let $\Sc$ be the set of chosen $d$-simplices that avoid the root, and let $\Ac$ be the set of facets whose coordinates we retain. We will eventually set all other facet coordinates to zero.
+
+Assign to each generator an ordered $d$-tuple $A$ and put the $(d-1)$-face it represents in $\Ac$. Assign to each relation an ordered $(d+1)$-tuple $R$ and put the simplex $R$ in $\Sc$. All these tuples have pairwise disjoint vertex sets. Give each term in the relation a distinct facet $B$ of $R$ and put it in $\Ac$. There are enough facets since $d+1\ge3$. For a term of sign $\varepsilon$, order $B$ so that its contribution to \eqref{eq:face} is $\varepsilon x_B$. Since $d\ge2$, we can reverse the orientation by interchanging two vertices.
+
+We now impose $x_B=x_A$. Give this occurrence its own ordered $d$-tuple $W$ of fresh vertices. Transfer the coordinate in two stages, from $A$ to $W$ and then from $W$ to $B$. Write $P=(p_1,\ldots,p_d)$ and $Q=(q_1,\ldots,q_d)$ for the endpoints of either stage. Replace the vertices in order from $1$ to $d$, retaining the facets
+\[
+              E_i=(q_1,\ldots,q_i,p_{i+1},\ldots,p_d),\qquad 0\le i\le d .
+\]
+For $1\le i\le d$, add to $\Sc$ the simplex
+\[
+            S_i=[q_1,\ldots,q_{i-1},p_i,q_i,p_{i+1},\ldots,p_d].
+\]
+Deleting $p_i$ or $q_i$ from $S_i$ gives $E_i$ or $E_{i-1}$, respectively, in the indicated order. If the remaining facets have coordinate zero, the boundary relation reduces to
+\begin{equation}\label{eq:copy}
+               (-1)^{i-1}x_{E_i}+(-1)^i x_{E_{i-1}}=0 .
+\end{equation}
+
+\parhead{Checking intersections}
+Within a stage, $|S_i\cap S_j|=d+1-(j-i)$ for $i<j$, so only consecutive simplices share a facet. To compare the two stages, write $W=(\omega_1,\ldots,\omega_d)$. The intersection of $S_i$ in the first stage with $S_j$ in the second is $\{\omega_j,\ldots,\omega_i\}$, interpreted as the empty set for $j>i$. Thus the only facet common to the two stages is $W$.
+
+Next compare different occurrences. In the first stage every facet except $A$ contains a vertex of $W$. The same holds in the second stage with the sole exception of $B$. Since only this occurrence uses $W$, the two endpoints are the only facets it can share with the rest of the construction. This also shows that all chosen $d$-simplices are distinct and that we may set every coordinate omitted in \eqref{eq:copy} to zero.
+
+Each occurrence adds $2d$ top-dimensional simplices and $2d$ new retained facets, counting the endpoint $B$ and excluding the starting facet $A$. Hence
+\begin{equation}\label{eq:square}
+                         |\Sc|=s+2dk=|\Ac|.
+\end{equation}
+Using \eqref{eq:copy} to eliminate the new variables in the order of transfer recovers precisely the presentation of Section~\ref{sec:terms}.
+
+\newpage
+\section{Compressing the vertex set and completing the skeleton}
+So far we have used $O_d(\log |G|)$ formal vertices. By allowing distant vertices to share a label, we can reduce the number of vertices to the desired order. The presentation in \eqref{eq:square} survives this compression provided distinct facets have distinct images.
+
+For each cyclic factor, divide the construction into layers $0,\ldots,\ell$. Concatenate these sequences of layers over the factors. The total number of layers is
+\[
+ M=\sum_\nu (1+\lfloor\log_2m_\nu\rfloor)\le2\log_2|G|.
+\]
+Put each variable in the layer indicated by its subscript, the relations in \eqref{eq:terms} in layer $i$, and the final relation in the last layer of its factor. Place each tuple $W$ in the layer of its relation. Each layer contains at most three generators, four relations and nine occurrences. Thus the number of vertices per layer is at most
+\[
+                D=3d+4(d+1)+9d=16d+4 .
+\]
+The vertices of each chosen simplex lie in one layer or in two consecutive layers.
+
+\begin{lem}\label{color}
+Suppose there are $M$ layers of vertices with at most $D$ vertices per layer. There is a coloring with $O_{d,D}(M^{1/d})$ colors such that every $d$-element set lying in one layer or in two consecutive layers has $d$ distinct colors, and distinct such sets have distinct sets of colors.
+\end{lem}
+\begin{proof}
+Number the layers from $0$ to $M-1$. Within each layer assign distinct local indices $a\in\{1,\ldots,D\}$ to the vertices. The vertex with index $a$ in layer $i$ has type $(i\bmod 3,a)$. Number the types from $1$ to $K=3D$. Put $h=\lceil M^{1/d}\rceil$ and assign to type $t$ the modulus
+\[
+             p_t=1+K!(h+t),\qquad 1\le t\le K.
+\]
+These moduli are pairwise coprime. A prime dividing both $p_t$ and $p_{t'}$ for $t\ne t'$ would divide $K!(t-t')$ and hence $K!$, since $0<|t-t'|<K$. This contradicts $p_t\equiv1\pmod{K!}$. Each modulus is at least $h$ and is $O_D(h)$.
+
+Give a vertex of type $t$ in layer $i$ the color $(t,i\bmod p_t)$. The types in two consecutive layers are all distinct. Suppose two $d$-element sets as in the lemma have the same color set. Pair their vertices by type and write $i_j,i'_j$ for the layer numbers in pair $j$. Both $i_j-i_1$ and $i'_j-i'_1$ lie in $\{-1,0,1\}$ and agree modulo $3$, so they are equal. Hence
+\[
+              i'_1-i_1=\cdots=i'_d-i_d=\delta .
+\]
+Equality of colors implies that the moduli of all $d$ types divide $\delta$. Their product is at least $h^d\ge M$, while $|\delta|<M$. Hence $\delta=0$. The local indices also agree, so each pair consists of the same vertex. The number of colors is at most $\sum_t p_t=O_D(h)$.
+\end{proof}
+
+Only colors assigned to at least one vertex become new vertices. In computations we may replace the moduli in the proof by any $K$ pairwise coprime integers at least $h$, provided their sum remains $O_D(h)$.
+
+\newpage
+\pdfbookmark[2]{Proof of the upper bound in Theorem 1}{proof-upper}
+\parhead{Proof of the upper bound in Theorem~\ref{main}}
+Replace every formal vertex by its color from Lemma~\ref{color}. Each chosen $d$-simplex still has $d+1$ distinct vertices, since each pair lies in some facet. Two distinct $d$-simplices cannot merge. If their images were equal, the images of their facets would form the same set. By Lemma~\ref{color}, the original facet sets would then coincide, so the simplices would be equal.
+
+Transport the orientations using the original vertex orders and continue to write $\Sc,\Ac$ for the images. Coloring may change how lower-dimensional faces intersect. We need only the signed incidences between $d$-simplices and their facets, which the coloring preserves.
+
+Add a root $0$ distinct from all color vertices and take the complete $(d-1)$-skeleton on this vertex set. Include all $d$-simplices of $\Sc$. For each $(d-1)$-face $\sigma$ that avoids the root and lies outside $\Ac$, add $[0,\sigma]$. This includes faces that first appear when we complete the skeleton. Let $N$ count all $(d-1)$-faces avoiding the root. Ordering the coordinates of $\Ac$ first, we obtain by Lemma~\ref{root} the block matrix
+\[
+          B=\begin{pmatrix} B_{\Ac} & 0\\ * & I_{N-|\Ac|}\end{pmatrix}.
+\]
+By \eqref{eq:square}, $B_{\Ac}$ is square. Using the unit columns on the right to clear the lower left block gives $\coker B\cong\coker B_{\Ac}$. The elimination steps over $\Z$ in Section~\ref{sec:presentation} give $\coker B_{\Ac}\cong G$. Since $G$ is finite, the square matrix $B$ has full rank over $\Q$, so its integral kernel is zero. Equation~\eqref{eq:matrix} now gives both desired homology groups.
+
+Since $D$ depends only on $d$, the vertex count including the root is $1+O_d(M^{1/d})=O_d((\log|G|)^{1/d})$. For fixed $d$, the list of all $d$-simplices needed for completion has only $O_d(\log|G|)$ entries. The running time is polynomial in the input bit length.\hfill\qedsymbol
+
+\pdfbookmark[2]{Example with the cyclic group of order five}{example}
+\parhead{Example}
+Take $d=2$ and $G=\Z/5\Z$. Since $5=(101)_2$, the two doubling steps give $v_1=2u_0$ and $v_2=2v_1+u_0=5u_0$. Setting $v_2=0$ leaves the single relation $5u_0=0$. Here $s=7$ and $k=16$, so $B_{\Ac}$ has order $71$. All types in the three layers are distinct. We have $7\cdot2+7\cdot3+16\cdot2=67$ vertices besides the root, hence $68$ vertices in all.
+
+Adding $\binom{67}{2}-71=2140$ triangles containing the root gives $2211$ triangles in total. Deleting the corresponding unit columns and rows leaves $B_{\Ac}$ with $|\det B_{\Ac}|=5$. Thus $H_2(X)=0$ and $H_1(X)$ has prime order $5$, so $H_1(X)\cong\Z/5\Z$. This particular construction uses $68$ vertices. Theorem~\ref{main} determines the asymptotic order of the minimum.
+
+\pdfbookmark[1]{References}{references}
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{Newman} A. Newman. Small simplicial complexes with prescribed torsion in homology. \emph{Discrete Comput. Geom.} \textbf{62} (2019), 433--460. \href{https://doi.org/10.1007/s00454-018-9987-y}{doi:10.1007/s00454-018-9987-y}. Question numbering follows \href{https://arxiv.org/pdf/1707.09271v2\#page=22}{arXiv:1707.09271v2}, pp.~21--22.
+\bibitem{Thesis} J. A. Newman. \emph{Torsion in Homology of Random Simplicial Complexes}. Ph.D. thesis, The Ohio State University, 2018, \href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/0/49365/files/2017/07/NewmanDissertation-20n8hyz.pdf\#page=105}{p.~93}.
+\bibitem{Speyer} D. E. Speyer. Answer to \emph{Small simplicial complexes with torsion in their homology?} \href{https://mathoverflow.net/a/17852}{\mbox{MathOverflow}, no.~17852} (2010).
+\end{thebibliography}
+\endgroup
+\end{document}
