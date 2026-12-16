@@ -1,6 +1,6 @@
 # Why I Choose Not to Sign My Name
 
-[中文原文](WHY-UNSIGNED.zh-CN.md) · [Project overview](README.md)
+[中文原文](WHY-UNSIGNED.zh-CN.md) · [Bilingual PDF](WHY-UNSIGNED.pdf) · [Project overview](README.md)
 
 This problem grew out of an ordinary conversation I had with AI. I had no particular research objective in mind, nor did I expect the conversation to produce anything of academic value. An idea simply occurred to me, and out of curiosity, I decided to explore it further. Eventually, the AI arrived at a result that I had not anticipated.
 
