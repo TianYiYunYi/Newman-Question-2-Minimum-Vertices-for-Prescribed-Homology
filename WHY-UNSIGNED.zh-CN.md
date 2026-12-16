@@ -1,6 +1,6 @@
 # 关于为什么不署名
 
-[English](WHY-UNSIGNED.md) · [项目首页](README.zh-CN.md)
+[English](WHY-UNSIGNED.md) · [双语原文 PDF](WHY-UNSIGNED.pdf) · [项目首页](README.zh-CN.md)
 
 这个问题诞生于一次很普通的、我与 AI 的闲聊。我并没有预先设定一个研究目标，也没有期待从中获得什么学术成果，只是偶然产生了一个想法，并出于好奇将它继续讨论了下去。最后，AI 给出了一个我此前没有想到的结果。
 
