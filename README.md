@@ -4,35 +4,39 @@
 
 **[English manuscript (PDF)](paper-en.pdf)** · [中文 PDF](paper-zh.pdf) · [Conversation](ORIGIN.md)
 
-Newman showed how to realize a given finite abelian group $G$ as a subgroup of $H_{d-1}$ in a rationally acyclic complex. [His Question 2](https://arxiv.org/pdf/1707.09271v2#page=22) asks whether $G$ can be the **entire homology group** with the same order of growth in the vertex count. This manuscript proposes an affirmative answer. For fixed $d\ge 2$, the optimal order is $\Theta_d((\log |G|)^{1/d})$.
+Newman showed that for any nontrivial finite abelian group $G$, one can construct a rationally acyclic simplicial complex whose homology group $H_{d-1}$ contains a subgroup isomorphic to $G$.
 
-> Curiosity alone can be a sufficient reason to explore.
->
-> — [Why I Choose Not to Sign My Name](WHY-UNSIGNED.md#english)
+He asked a further question in his 2017 preprint ([Question 2, page 22](https://arxiv.org/pdf/1707.09271v2#page=22)).
 
-## How the question arose
+**Can $G$ be the entire homology group without changing the asymptotic order of the vertex count?**
 
-Many spaces can have the same homology group. Could that group serve as a public key, with one of the spaces as a private key? This idea led to an inverse problem. Given a finite abelian group, how hard is it to build a space whose homology group is exactly the one prescribed? How small can the space be?
+This manuscript proposes an affirmative answer.
 
-The person who started the conversation proposed the cryptographic idea and asked ChatGPT to pursue it. ChatGPT connected the problem to Newman's work, developed the construction, drafted the proof, and later prepared the Chinese manuscript. The [original Chinese exchange](ORIGIN.zh-CN.md) and its [English translation](ORIGIN.md) trace the discussion up to the first report of the result. ChatGPT translated the Chinese manuscript and the conversation into English.
-
-This manuscript is open for discussion. The proof has not undergone peer review, and priority has not been established. Independent checks and pointers to related work are welcome.
-
-## Main result
-
-The manuscript addresses [Question 2 on page 22 of Newman's preprint](https://arxiv.org/pdf/1707.09271v2#page=22). Fix $d\ge 2$. Given a decomposition of a nontrivial finite abelian group $G$ into cyclic summands, the construction produces a simplicial complex with a complete $(d-1)$-skeleton. The resulting $d$-dimensional complex $X$ satisfies
+For any fixed dimension $d\ge 2$, given a decomposition of $G$ into cyclic summands, the manuscript explicitly constructs a $d$-dimensional simplicial complex $X$ with a complete $(d-1)$-skeleton such that
 
 ```math
 H_d(X;\mathbb Z)=0,\qquad H_{d-1}(X;\mathbb Z)\cong G.
 ```
 
-“Exact” means that the **entire homology group** $H_{d-1}$ is isomorphic to $G$. Write $v_d(G)$ for the minimum number of vertices among such complexes. The manuscript gives matching upper and lower bounds up to constant factors.
+Let $v_d(G)$ denote the minimum number of vertices among such complexes. The upper and lower bounds agree up to constant factors.
 
 ```math
-v_d(G)=\Theta_d\!\left((\log_2 |G|)^{1/d}\right).
+\boxed{v_d(G)=\Theta_d\!\left((\log |G|)^{1/d}\right)}
 ```
 
-The constants depend only on the dimension. In dimension two, the minimum grows like the square root of the logarithm of the group order.
+This order of growth is asymptotically optimal. The constants depend only on the dimension. In dimension two, the minimum grows like the square root of the logarithm of the group order.
+
+## How this work came about
+
+This problem grew out of a casual conversation about algebraic topology and cryptography. The human participant proposed the initial idea and asked ChatGPT to pursue it independently. ChatGPT connected the question to the literature, developed the construction, and drafted the proof.
+
+This repository includes both versions of the manuscript, the [Chinese](paper-zh.tex) and [English](paper-en.tex) LaTeX sources, a [reproducible example](verify_example.py), and the [original Chinese conversation](ORIGIN.zh-CN.md) with its [English translation](ORIGIN.md). The conversation ends at the first report of the result. ChatGPT translated the manuscript and conversation from Chinese into English.
+
+The manuscript has not undergone peer review, and priority has not been established. Independent checks, corrections, and pointers to related work are welcome.
+
+> Curiosity alone can be a sufficient reason to explore.
+>
+> — [Why I Choose Not to Sign My Name](WHY-UNSIGNED.md#english)
 
 ## How two triangles copy a value
 
