@@ -4,6 +4,8 @@
 
 **[中文手稿（PDF）](paper-zh.pdf)** · [English PDF](paper-en.pdf) · [对话原文](ORIGIN.zh-CN.md)
 
+> 请关闭浏览器的自动翻译，以免原文和数学公式被改写。
+
 Newman 曾经证明，给定任意非平凡有限阿贝尔群 $G$，可以构造一个有理无环单纯复形，使得 $G$ 成为其同调群 $H_{d-1}$ 的一个子群。
 
 他在 2017 年的预印本中提出了一个进一步的[问题（第 22 页，问题 2）](https://arxiv.org/pdf/1707.09271v2#page=22)。
@@ -36,7 +38,7 @@ H_d(X;\mathbb Z)=0,\qquad H_{d-1}(X;\mathbb Z)\cong G.
 
 > 好奇心本身就可以成为探索的充分理由。
 >
-> ——[《关于为什么不署名》](WHY-UNSIGNED.md#中文)
+> ——[《关于为什么不署名》](WHY-UNSIGNED.zh-CN.md)
 
 ## 两个三角形如何传递一个值
 
