@@ -38,7 +38,7 @@ H_d(X;\mathbb Z)=0,\qquad H_{d-1}(X;\mathbb Z)\cong G.
 
 > 好奇心本身就可以成为探索的充分理由。
 >
-> ——[《关于为什么不署名》](WHY-UNSIGNED.zh-CN.md)
+> ——[《关于为什么不署名》](WHY-UNSIGNED.zh-CN.md) · [双语原文 PDF](WHY-UNSIGNED.pdf)
 
 ## 两个三角形如何传递一个值
 
