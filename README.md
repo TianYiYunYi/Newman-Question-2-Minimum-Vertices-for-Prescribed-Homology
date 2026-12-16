@@ -38,7 +38,7 @@ The manuscript has not undergone peer review, and priority has not been establis
 
 > Curiosity alone can be a sufficient reason to explore.
 >
-> — [Why I Choose Not to Sign My Name](WHY-UNSIGNED.md)
+> — [Why I Choose Not to Sign My Name](WHY-UNSIGNED.md) · [Bilingual PDF](WHY-UNSIGNED.pdf)
 
 ## How two triangles copy a value
 
